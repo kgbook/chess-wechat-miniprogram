@@ -17,6 +17,11 @@ page {
   width: 120px;
   height: 120px;
   flex: none;
+  font-size: 108px;
+  line-height: 120px;
+  text-align: center;
+  color: #b5892f;
+  text-shadow: 0 3px 8px rgba(80, 60, 40, 0.2);
 }
 
 .hero-text {

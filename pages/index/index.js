@@ -1,4 +1,4 @@
-import { THEMES, drawPiece } from '../../utils/chess/draw';
+import { THEMES } from '../../utils/chess/draw';
 import { LEVELS } from '../../utils/chess/ai';
 import * as store from '../../utils/chess/store';
 
@@ -21,7 +21,6 @@ Page({
     ],
     hasSaved: false,
     historyCount: 0,
-    decoSize: 120,
   },
 
   onLoad() {
@@ -40,24 +39,6 @@ Page({
       side: s.side,
       theme: s.theme,
     });
-  },
-
-  onReady() {
-    const size = this.data.decoSize;
-    wx.createSelectorQuery()
-      .in(this)
-      .select('#deco')
-      .fields({ node: true, size: true })
-      .exec((res) => {
-        if (!res || !res[0] || !res[0].node) return;
-        const canvas = res[0].node;
-        const dpr = (wx.getSystemInfoSync().pixelRatio || 2);
-        canvas.width = size * dpr;
-        canvas.height = size * dpr;
-        const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
-        drawPiece(ctx, 'K', size / 2, size / 2, size * 0.92);
-      });
   },
 
   applySettings() {
@@ -107,16 +88,16 @@ Page({
     store.saveSettings(patch);
   },
 
-  // 跳转防抖：页面跳转尚未完成前，忽略后续重复点击，避免慢响应时连点造成多次/乱序跳转
+  // 跳转防抖：跳转未完成前忽略重复点击；带超时兜底，避免回调未触发时永久锁死
   nav(url) {
     if (this._navLock) return;
     this._navLock = true;
-    wx.navigateTo({
-      url,
-      complete: () => {
-        this._navLock = false;
-      },
-    });
+    const unlock = () => {
+      this._navLock = false;
+    };
+    wx.navigateTo({ url, complete: unlock, fail: unlock });
+    if (this._unlockTimer) clearTimeout(this._unlockTimer);
+    this._unlockTimer = setTimeout(unlock, 1200);
   },
 
   onStart() {

@@ -682,12 +682,12 @@ Page({
       const app = getApp();
       if (app) app.__review = store.getHistory()[0];
       this._navLock = true;
-      wx.navigateTo({
-        url: '/pages/game/game?review=1',
-        complete: () => {
-          this._navLock = false;
-        },
-      });
+      const unlock = () => {
+        this._navLock = false;
+      };
+      wx.navigateTo({ url: '/pages/game/game?review=1', complete: unlock, fail: unlock });
+      if (this._unlockTimer) clearTimeout(this._unlockTimer);
+      this._unlockTimer = setTimeout(unlock, 1200);
     } else {
       this.setData({ result: null });
       wx.navigateBack({
