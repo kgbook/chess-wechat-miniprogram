@@ -92,19 +92,32 @@ Page({
     store.saveSettings(patch);
   },
 
+  // 跳转期间给即时反馈，并拦截导航进行中的重复点击。
+  // 本环境下首次 navigateTo 需要新建页面帧并编译目标页，可能耗时数秒；
+  // 期间若不给任何反馈，用户会误以为没点上而反复点击。
+  // 注意：只在跳转进行中拦截，success/fail 一定解锁，不会像之前的 _navLock 那样吞掉后续点击。
+  navTo(url, tip) {
+    if (this._navigating) return;
+    this._navigating = true;
+    wx.showLoading({ title: tip, mask: true });
+    const finish = () => {
+      this._navigating = false;
+      wx.hideLoading();
+    };
+    wx.navigateTo({ url, success: finish, fail: finish });
+  },
+
   onStart() {
     const { mode, level, side } = this.data;
-    wx.navigateTo({
-      url: `/pages/game/game?mode=${mode}&level=${level}&side=${side}`,
-    });
+    this.navTo(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`, '正在进入…');
   },
 
   onContinue() {
-    wx.navigateTo({ url: '/pages/game/game?resume=1' });
+    this.navTo('/pages/game/game?resume=1', '正在恢复…');
   },
 
   onGoHistory() {
-    wx.navigateTo({ url: '/pages/history/history' });
+    this.navTo('/pages/history/history', '正在打开…');
   },
 
   onRules() {
