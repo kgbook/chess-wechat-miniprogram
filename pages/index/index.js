@@ -87,10 +87,27 @@ Page({
     }
   },
 
-  // 记录每一次触摸是否被投递到逻辑层（只落盘，不 setData）
+  // 记录触摸全序列是否被投递到逻辑层（只落盘，不 setData）
   onAnyTouch(e) {
     const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || {};
     this.traceFile(`touchstart 落点=(${Math.round(t.clientX || 0)},${Math.round(t.clientY || 0)})`);
+  },
+
+  onAnyTouchEnd(e) {
+    const t = (e.changedTouches && e.changedTouches[0]) || {};
+    this.traceFile(`touchend 落点=(${Math.round(t.clientX || 0)},${Math.round(t.clientY || 0)})`);
+  },
+
+  onAnyTouchCancel(e) {
+    const t = (e.changedTouches && e.changedTouches[0]) || {};
+    this.traceFile(`touchcancel 落点=(${Math.round(t.clientX || 0)},${Math.round(t.clientY || 0)})`);
+  },
+
+  // 根节点挂 bindtap：任何冒泡上来的 tap 都会被记录。
+  // 若某次点击有 touchstart 却没有这里，说明 tap 根本没被生成。
+  onAnyTap(e) {
+    const d = e.detail || {};
+    this.traceFile(`tap 冒泡到根节点 落点=(${Math.round(d.x || 0)},${Math.round(d.y || 0)})`);
   },
 
   // 首次进入与每次回到本页都走这里。
