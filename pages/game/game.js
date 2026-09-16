@@ -678,16 +678,9 @@ Page({
       this.setData({ result: null, selected: -1, targets: [], hint: null });
       this.startGame();
     } else if (act === 'review') {
-      if (this._navLock) return;
       const app = getApp();
       if (app) app.__review = store.getHistory()[0];
-      this._navLock = true;
-      const unlock = () => {
-        this._navLock = false;
-      };
-      wx.navigateTo({ url: '/pages/game/game?review=1', complete: unlock, fail: unlock });
-      if (this._unlockTimer) clearTimeout(this._unlockTimer);
-      this._unlockTimer = setTimeout(unlock, 1200);
+      wx.navigateTo({ url: '/pages/game/game?review=1' });
     } else {
       this.setData({ result: null });
       wx.navigateBack({

@@ -88,29 +88,19 @@ Page({
     store.saveSettings(patch);
   },
 
-  // 跳转防抖：跳转未完成前忽略重复点击；带超时兜底，避免回调未触发时永久锁死
-  nav(url) {
-    if (this._navLock) return;
-    this._navLock = true;
-    const unlock = () => {
-      this._navLock = false;
-    };
-    wx.navigateTo({ url, complete: unlock, fail: unlock });
-    if (this._unlockTimer) clearTimeout(this._unlockTimer);
-    this._unlockTimer = setTimeout(unlock, 1200);
-  },
-
   onStart() {
     const { mode, level, side } = this.data;
-    this.nav(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`);
+    wx.navigateTo({
+      url: `/pages/game/game?mode=${mode}&level=${level}&side=${side}`,
+    });
   },
 
   onContinue() {
-    this.nav('/pages/game/game?resume=1');
+    wx.navigateTo({ url: '/pages/game/game?resume=1' });
   },
 
   onGoHistory() {
-    this.nav('/pages/history/history');
+    wx.navigateTo({ url: '/pages/history/history' });
   },
 
   onRules() {
