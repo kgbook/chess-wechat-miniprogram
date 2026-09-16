@@ -154,12 +154,19 @@ Page({
           const ctx = canvas.getContext('2d');
           ctx.scale(this.dpr, this.dpr);
           this[selector.replace('#', '') + 'Ctx'] = ctx;
-          if (selector === '#board') {
-            this.paint();
+        if (selector === '#board') {
+          // 同步获取画布在视口中的位置，避免首拍时 boardRect 尚未就绪
+          // （部分机型触摸点只带 clientX/clientY，需要减去该偏移）
+          try {
+            this.boardRect = canvas.getBoundingClientRect();
+          } catch (err) {
             this.measureRect();
-          } else {
-            this.paintCaptured();
           }
+          this.paint();
+          this.measureRect();
+        } else {
+          this.paintCaptured();
+        }
         });
     };
     setup('#board', boardSize, boardSize);

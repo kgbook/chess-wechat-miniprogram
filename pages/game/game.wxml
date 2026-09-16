@@ -17,6 +17,7 @@
       class="board"
       style="width:{{boardSize}}px;height:{{boardSize}}px"
       bindtouchstart="onBoardTap"
+      bindtap="onBoardTap"
     ></canvas>
     <view class="thinking" wx:if="{{thinking}}">
       <view class="spinner"></view>
