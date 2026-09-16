@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="hero">
+    <canvas type="2d" id="deco" class="deco" style="width:{{decoSize}}px;height:{{decoSize}}px"></canvas>
+    <view class="hero-text">
+      <view class="title">国际象棋</view>
+      <view class="subtitle">Chess · 支持双人对战与 AI 对弈</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">对局模式</view>
+    <view class="grid2">
+      <view class="opt {{mode === 'pve' ? 'on' : ''}}" data-mode="pve" bindtap="onSelectMode">
+        <view class="opt-main">人机对战</view>
+        <view class="opt-sub">挑战电脑 AI</view>
+      </view>
+      <view class="opt {{mode === 'pvp' ? 'on' : ''}}" data-mode="pvp" bindtap="onSelectMode">
+        <view class="opt-main">双人对战</view>
+        <view class="opt-sub">同一设备轮流走</view>
+      </view>
+    </view>
+
+    <block wx:if="{{mode === 'pve'}}">
+      <view class="section-title">AI 难度</view>
+      <view class="seg4">
+        <view
+          class="seg {{level === item.key ? 'on' : ''}}"
+          wx:for="{{levels}}"
+          wx:key="key"
+          data-level="{{item.key}}"
+          bindtap="onSelectLevel"
+        >{{item.name}}</view>
+      </view>
+
+      <view class="section-title">我的执子</view>
+      <view class="seg4">
+        <view
+          class="seg {{side === item.key ? 'on' : ''}}"
+          wx:for="{{sides}}"
+          wx:key="key"
+          data-side="{{item.key}}"
+          bindtap="onSelectSide"
+        >{{item.name}}</view>
+      </view>
+    </block>
+
+    <view class="section-title">棋盘配色</view>
+    <view class="seg4">
+      <view
+        class="seg {{theme === index ? 'on' : ''}}"
+        wx:for="{{themes}}"
+        wx:key="*this"
+        data-index="{{index}}"
+        bindtap="onSelectTheme"
+      >{{item}}</view>
+    </view>
+
+    <view class="row">
+      <text class="row-label">显示可走位置</text>
+      <switch checked="{{hints}}" data-key="hints" bindchange="onToggle" color="#b5892f" />
+    </view>
+    <view class="row">
+      <text class="row-label">显示棋盘坐标</text>
+      <switch checked="{{coords}}" data-key="coords" bindchange="onToggle" color="#b5892f" />
+    </view>
+    <view class="row">
+      <text class="row-label">落子动画</text>
+      <switch checked="{{anim}}" data-key="anim" bindchange="onToggle" color="#b5892f" />
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn primary" bindtap="onStart">开始对局</view>
+    <view class="btn" wx:if="{{hasSaved}}" bindtap="onContinue">继续未完成对局</view>
+    <view class="btn" bindtap="onGoHistory">
+      历史棋谱<text wx:if="{{historyCount}}" class="badge">{{historyCount}}</text>
+    </view>
+    <view class="btn ghost" bindtap="onRules">规则速览</view>
+  </view>
+</view>

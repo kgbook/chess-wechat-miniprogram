@@ -1,0 +1,299 @@
+page {
+  background: #f4f1ec;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 12rpx 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 上下方玩家信息 */
+.bar {
+  width: 100%;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  height: 44rpx;
+  align-items: center;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 26rpx;
+  height: 26rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  border: 2rpx solid rgba(0, 0, 0, 0.15);
+}
+
+.avatar.light {
+  background: #fff;
+  box-shadow: inset 0 0 0 3rpx #e2dcd0;
+}
+
+.avatar.dark {
+  background: #3a3d47;
+  border-color: #22242c;
+}
+
+.name {
+  font-size: 26rpx;
+  color: #4a4a4a;
+  font-weight: 500;
+}
+
+.diff {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #b5892f;
+}
+
+/* 棋盘 */
+.board-wrap {
+  position: relative;
+  margin: 4rpx 0;
+  border-radius: 8rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(60, 45, 30, 0.22);
+}
+
+.board {
+  display: block;
+}
+
+.cap {
+  display: block;
+  height: 26px;
+}
+
+.thinking {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(30, 30, 30, 0.78);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+}
+
+.spinner {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 12rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 状态 */
+.status {
+  margin: 10rpx 0 6rpx;
+  font-size: 26rpx;
+  color: #6a6a6a;
+  height: 36rpx;
+  line-height: 36rpx;
+}
+
+.status-check {
+  color: #d94b3f;
+  font-weight: 600;
+}
+
+.status-think {
+  color: #2f7de1;
+}
+
+.status-over {
+  color: #b5892f;
+  font-weight: 600;
+}
+
+/* 棋谱 */
+.moves {
+  width: 100%;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 100rpx;
+}
+
+.moves-scroll {
+  height: 100%;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  box-sizing: border-box;
+}
+
+.move-row {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  line-height: 44rpx;
+  color: #444;
+}
+
+.mv-no {
+  width: 60rpx;
+  color: #a0a0a0;
+}
+
+.mv {
+  width: 150rpx;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.mv.active {
+  color: #fff;
+  background: #b5892f;
+  border-radius: 6rpx;
+  padding: 0 8rpx;
+}
+
+.moves-empty {
+  font-size: 24rpx;
+  color: #bbb;
+  text-align: center;
+  padding: 12rpx 0;
+}
+
+/* 按钮 */
+.controls {
+  width: 100%;
+  padding: 16rpx 24rpx 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  flex: 1;
+  margin: 0 6rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #4a4a4a;
+  background: #fff;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.btn:active {
+  background: #f0ece4;
+}
+
+.btn.danger {
+  color: #d94b3f;
+}
+
+.btn.active {
+  background: #b5892f;
+  color: #fff;
+}
+
+/* 弹层 */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.promo,
+.result {
+  width: 560rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.promo-title {
+  font-size: 30rpx;
+  text-align: center;
+  color: #333;
+  margin-bottom: 28rpx;
+}
+
+.promo-list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.promo-item {
+  width: 110rpx;
+  height: 110rpx;
+  line-height: 110rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #4a4a4a;
+  background: #f6f3ee;
+  border-radius: 16rpx;
+}
+
+.promo-item:active {
+  background: #e8e2d7;
+}
+
+.result-title {
+  font-size: 42rpx;
+  font-weight: 600;
+  text-align: center;
+  color: #2f2f2f;
+}
+
+.result-desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  text-align: center;
+  color: #8a8a8a;
+}
+
+.result-btns {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.rbtn {
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: #4a4a4a;
+  background: #f6f3ee;
+  margin-top: 16rpx;
+}
+
+.rbtn.primary {
+  background: #b5892f;
+  color: #fff;
+}

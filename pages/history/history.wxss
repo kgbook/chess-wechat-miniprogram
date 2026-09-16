@@ -1,0 +1,94 @@
+page {
+  background: #f4f1ec;
+}
+
+.page {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(80, 60, 40, 0.05);
+}
+
+.item:active {
+  background: #faf8f4;
+}
+
+.item-main {
+  flex: 1;
+}
+
+.line1 {
+  display: flex;
+  align-items: baseline;
+}
+
+.result {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.tone-w {
+  color: #2f7de1;
+}
+
+.tone-b {
+  color: #333;
+}
+
+.tone-d {
+  color: #b5892f;
+}
+
+.reason {
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #a39c92;
+}
+
+.line2 {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8d8579;
+}
+
+.dot {
+  margin: 0 10rpx;
+}
+
+.arrow {
+  color: #cfc9c0;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.empty {
+  padding: 160rpx 0;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #8d8579;
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #b3aca2;
+}
+
+.clear {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #c1584e;
+  padding: 20rpx 0;
+}

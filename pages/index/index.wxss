@@ -1,0 +1,171 @@
+page {
+  background: #f4f1ec;
+}
+
+.page {
+  padding: 40rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 0 12rpx 36rpx;
+}
+
+.deco {
+  width: 120px;
+  height: 120px;
+  flex: none;
+}
+
+.hero-text {
+  margin-left: 12rpx;
+}
+
+.title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #2f2f2f;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #96908a;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(80, 60, 40, 0.06);
+}
+
+.section-title {
+  font-size: 26rpx;
+  color: #8d8579;
+  margin: 24rpx 0 16rpx;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+.grid2 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.opt {
+  width: 48%;
+  padding: 24rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f7f4ef;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.opt.on {
+  background: #fdf6e6;
+  border-color: #b5892f;
+}
+
+.opt-main {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.opt-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #a09a90;
+}
+
+.seg4 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.seg {
+  width: 23%;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #6a6a6a;
+  background: #f7f4ef;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.seg.on {
+  background: #fdf6e6;
+  border-color: #b5892f;
+  color: #b5892f;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  border-top: 1rpx solid #f1ede6;
+}
+
+.row-label {
+  font-size: 28rpx;
+  color: #4a4a4a;
+}
+
+.actions {
+  margin-top: 40rpx;
+}
+
+.btn {
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #4a4a4a;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(80, 60, 40, 0.06);
+  position: relative;
+}
+
+.btn.primary {
+  background: #b5892f;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(181, 137, 47, 0.3);
+}
+
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: #9a948c;
+  font-size: 28rpx;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 12rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  background: #b5892f;
+  color: #fff;
+  font-size: 22rpx;
+}
