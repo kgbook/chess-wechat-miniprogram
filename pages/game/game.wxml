@@ -51,20 +51,20 @@
 
   <!-- 操作 -->
   <view class="controls" wx:if="{{!review}}">
-    <view class="btn" bindtap="onUndo">悔棋</view>
-    <view class="btn" bindtap="onHint">提示</view>
-    <view class="btn" bindtap="onFlip">翻转</view>
-    <view class="btn" bindtap="onRestart">重开</view>
-    <view class="btn danger" bindtap="onResign">认输</view>
+    <view class="btn" hover-class="hover" bindtap="onUndo">悔棋</view>
+    <view class="btn" hover-class="hover" bindtap="onHint">提示</view>
+    <view class="btn" hover-class="hover" bindtap="onFlip">翻转</view>
+    <view class="btn" hover-class="hover" bindtap="onRestart">重开</view>
+    <view class="btn danger" hover-class="hover" bindtap="onResign">认输</view>
   </view>
 
   <view class="controls" wx:if="{{review}}">
-    <view class="btn {{reviewPlaying ? 'active' : ''}}" bindtap="onReviewPlay">{{reviewPlaying ? '暂停' : '播放'}}</view>
-    <view class="btn" data-act="first" bindtap="onReviewNav">开局</view>
-    <view class="btn" data-act="prev" bindtap="onReviewNav">上一步</view>
-    <view class="btn" data-act="next" bindtap="onReviewNav">下一步</view>
-    <view class="btn" data-act="last" bindtap="onReviewNav">终局</view>
-    <view class="btn" bindtap="onGoHome">返回</view>
+    <view class="btn {{reviewPlaying ? 'active' : ''}}" hover-class="hover" bindtap="onReviewPlay">{{reviewPlaying ? '暂停' : '播放'}}</view>
+    <view class="btn" data-act="first" hover-class="hover" bindtap="onReviewNav">开局</view>
+    <view class="btn" data-act="prev" hover-class="hover" bindtap="onReviewNav">上一步</view>
+    <view class="btn" data-act="next" hover-class="hover" bindtap="onReviewNav">下一步</view>
+    <view class="btn" data-act="last" hover-class="hover" bindtap="onReviewNav">终局</view>
+    <view class="btn" hover-class="hover" bindtap="onGoHome">返回</view>
   </view>
 
   <!-- 升变选择 -->
@@ -72,10 +72,10 @@
     <view class="promo" catchtap="noop">
       <view class="promo-title">兵升变为</view>
       <view class="promo-list">
-        <view class="promo-item" data-p="q" bindtap="onPickPromo">后</view>
-        <view class="promo-item" data-p="r" bindtap="onPickPromo">车</view>
-        <view class="promo-item" data-p="b" bindtap="onPickPromo">象</view>
-        <view class="promo-item" data-p="n" bindtap="onPickPromo">马</view>
+        <view class="promo-item" data-p="q" hover-class="hover" bindtap="onPickPromo">后</view>
+        <view class="promo-item" data-p="r" hover-class="hover" bindtap="onPickPromo">车</view>
+        <view class="promo-item" data-p="b" hover-class="hover" bindtap="onPickPromo">象</view>
+        <view class="promo-item" data-p="n" hover-class="hover" bindtap="onPickPromo">马</view>
       </view>
     </view>
   </view>
@@ -86,9 +86,9 @@
       <view class="result-title">{{result.title}}</view>
       <view class="result-desc">{{result.desc}}</view>
       <view class="result-btns">
-        <view class="rbtn primary" data-act="again" bindtap="onResultAction">再来一局</view>
-        <view class="rbtn" data-act="review" bindtap="onResultAction">复盘</view>
-        <view class="rbtn" data-act="home" bindtap="onResultAction">返回首页</view>
+        <view class="rbtn primary" data-act="again" hover-class="hover" bindtap="onResultAction">再来一局</view>
+        <view class="rbtn" data-act="review" hover-class="hover" bindtap="onResultAction">复盘</view>
+        <view class="rbtn" data-act="home" hover-class="hover" bindtap="onResultAction">返回首页</view>
       </view>
     </view>
   </view>

@@ -9,3 +9,8 @@ view,
 text {
   box-sizing: border-box;
 }
+
+/* 统一的按压反馈（hover-class），点击瞬间即变色，避免"点了没反应"的体感 */
+.hover {
+  opacity: 0.6;
+}

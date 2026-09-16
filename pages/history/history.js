@@ -53,12 +53,19 @@ Page({
   },
 
   onOpen(e) {
+    if (this._navLock) return;
     const id = e.currentTarget.dataset.id;
     const record = store.getHistory().filter((r) => r.id === id)[0];
     if (!record) return;
     const app = getApp();
     if (app) app.__review = record;
-    wx.navigateTo({ url: '/pages/game/game?review=1' });
+    this._navLock = true;
+    wx.navigateTo({
+      url: '/pages/game/game?review=1',
+      complete: () => {
+        this._navLock = false;
+      },
+    });
   },
 
   onDelete(e) {

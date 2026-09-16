@@ -107,19 +107,29 @@ Page({
     store.saveSettings(patch);
   },
 
-  onStart() {
-    const { mode, level, side } = this.data;
+  // 跳转防抖：页面跳转尚未完成前，忽略后续重复点击，避免慢响应时连点造成多次/乱序跳转
+  nav(url) {
+    if (this._navLock) return;
+    this._navLock = true;
     wx.navigateTo({
-      url: `/pages/game/game?mode=${mode}&level=${level}&side=${side}`,
+      url,
+      complete: () => {
+        this._navLock = false;
+      },
     });
   },
 
+  onStart() {
+    const { mode, level, side } = this.data;
+    this.nav(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`);
+  },
+
   onContinue() {
-    wx.navigateTo({ url: '/pages/game/game?resume=1' });
+    this.nav('/pages/game/game?resume=1');
   },
 
   onGoHistory() {
-    wx.navigateTo({ url: '/pages/history/history' });
+    this.nav('/pages/history/history');
   },
 
   onRules() {
