@@ -51,7 +51,7 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "3.13.0",
+  "libVersion": "3.17.3",
   "appid": "wxc4d55e02859f5bf6",
   "projectname": "tdesign-miniprogram-starter-retail",
   "simulatorType": "wechat",

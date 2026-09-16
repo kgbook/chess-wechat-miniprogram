@@ -1,7 +1,6 @@
 {
   "pages": ["pages/index/index", "pages/game/game", "pages/history/history"],
   "usingComponents": {},
-  "lazyCodeLoading": "requiredComponents",
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#f4f1ec",
