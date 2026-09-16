@@ -104,7 +104,19 @@ Page({
       this._navigating = false;
       wx.hideLoading();
     };
-    wx.navigateTo({ url, success: finish, fail: finish });
+    wx.navigateTo({
+      url,
+      success: finish,
+      fail: (err) => {
+        finish();
+        // 不静默吞掉跳转失败：把真实原因显示出来，便于定位是路由未就绪还是别的问题
+        wx.showToast({
+          title: (err && err.errMsg) || '跳转失败',
+          icon: 'none',
+          duration: 3000,
+        });
+      },
+    });
   },
 
   onStart() {
