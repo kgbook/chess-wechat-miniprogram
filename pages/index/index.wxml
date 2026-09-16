@@ -1,4 +1,7 @@
 <view class="page">
+  <!-- 临时诊断面板：定位点击问题后连同 index.js 的 mark() 一起删除 -->
+  <view class="trace" wx:if="{{trace}}">{{trace}}</view>
+
   <view class="hero">
     <!-- 纯文本棋王装饰：不使用 canvas 原生组件，避免模拟器原生层未就绪时吞掉首次触摸 -->
     <view class="deco">♔</view>

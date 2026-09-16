@@ -7,6 +7,20 @@ page {
   box-sizing: border-box;
 }
 
+/* 临时诊断面板：定位点击问题后删除 */
+.trace {
+  margin-bottom: 20rpx;
+  padding: 16rpx 20rpx;
+  background: #2c2c2a;
+  color: #f4f1ec;
+  font-size: 22rpx;
+  line-height: 1.7;
+  border-radius: 12rpx;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
 .hero {
   display: flex;
   align-items: center;

@@ -6,6 +6,14 @@ function levelNameOf(level) {
   return (LEVELS.filter((l) => l.key === level)[0] || LEVELS[1]).name;
 }
 
+function stamp() {
+  const d = new Date();
+  const p = (n) => (n < 10 ? `0${n}` : String(n));
+  return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(
+    d.getMilliseconds(),
+  ).padStart(3, '0')}`;
+}
+
 Page({
   data: {
     mode: 'pve',
@@ -25,6 +33,15 @@ Page({
     ],
     hasSaved: false,
     historyCount: 0,
+    trace: '', // 临时诊断用，定位完成后删除
+  },
+
+  // ===== 临时诊断：把事件时序显示在页面上（定位完成后连同 wxml/wxss 一并删除） =====
+  mark(msg) {
+    const line = `${stamp()}  ${msg}`;
+    console.log('[chess-diag]', line);
+    const merged = (this.data.trace ? `${this.data.trace}\n` : '') + line;
+    this.setData({ trace: merged.split('\n').slice(-8).join('\n') });
   },
 
   // 首次进入与每次回到本页都走这里。
@@ -51,11 +68,13 @@ Page({
       if (this.data[k] !== next[k]) patch[k] = next[k];
     });
     if (Object.keys(patch).length) this.setData(patch);
+    this.mark('onShow 已执行');
   },
 
   // 选中项辅助：值未变化时直接返回，避免无意义的重渲染吞掉下一次点击
   applyPick(patch, persist) {
     const changed = Object.keys(patch).some((k) => this.data[k] !== patch[k]);
+    this.mark(`点击设置项 ${JSON.stringify(patch)}（变化=${changed}）`);
     if (!changed) return;
     this.setData(patch);
     if (persist) store.saveSettings(persist);
@@ -85,6 +104,7 @@ Page({
   onToggle(e) {
     const key = e.currentTarget.dataset.key;
     const value = e.detail.value;
+    this.mark(`点击开关 ${key}=${value}`);
     if (this.data[key] === value) return;
     const patch = {};
     patch[key] = value;
@@ -92,47 +112,37 @@ Page({
     store.saveSettings(patch);
   },
 
-  // 跳转期间给即时反馈，并拦截导航进行中的重复点击。
-  // 本环境下首次 navigateTo 需要新建页面帧并编译目标页，可能耗时数秒；
-  // 期间若不给任何反馈，用户会误以为没点上而反复点击。
-  // 注意：只在跳转进行中拦截，success/fail 一定解锁，不会像之前的 _navLock 那样吞掉后续点击。
-  navTo(url, tip) {
-    if (this._navigating) return;
-    this._navigating = true;
-    wx.showLoading({ title: tip, mask: true });
-    const finish = () => {
-      this._navigating = false;
-      wx.hideLoading();
-    };
+  // 跳转不做任何输入拦截、也不加遮罩：
+  // 若 navigateTo 连回调都不给，遮罩会永久卡住并挡住整页，风险高于收益。
+  // 这里只把调用与结果如实记录下来。
+  navTo(url, label) {
+    this.mark(`调用 navigateTo（${label}）`);
     wx.navigateTo({
       url,
-      success: finish,
+      success: () => this.mark('navigateTo 回调成功'),
       fail: (err) => {
-        finish();
-        // 不静默吞掉跳转失败：把真实原因显示出来，便于定位是路由未就绪还是别的问题
-        wx.showToast({
-          title: (err && err.errMsg) || '跳转失败',
-          icon: 'none',
-          duration: 3000,
-        });
+        const msg = (err && err.errMsg) || '未知错误';
+        this.mark(`navigateTo 回调失败：${msg}`);
+        wx.showToast({ title: msg, icon: 'none', duration: 4000 });
       },
     });
   },
 
   onStart() {
     const { mode, level, side } = this.data;
-    this.navTo(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`, '正在进入…');
+    this.navTo(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`, '开始对局');
   },
 
   onContinue() {
-    this.navTo('/pages/game/game?resume=1', '正在恢复…');
+    this.navTo('/pages/game/game?resume=1', '继续对局');
   },
 
   onGoHistory() {
-    this.navTo('/pages/history/history', '正在打开…');
+    this.navTo('/pages/history/history', '历史棋谱');
   },
 
   onRules() {
+    this.mark('点击 规则速览');
     wx.showModal({
       title: '规则速览',
       content:
