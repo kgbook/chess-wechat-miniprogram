@@ -14,6 +14,27 @@ function stamp() {
   ).padStart(3, '0')}`;
 }
 
+// 诊断日志落盘：写到 wx.env.USER_DATA_PATH/diag.log，
+// 这样模拟器日志里看不到的事件链路也能从磁盘读出来。
+// （临时诊断代码，定位完成后随 mark()/trace 面板一并删除）
+const DIAG_NAME = 'diag.log';
+function diagFile() {
+  try {
+    return `${wx.env.USER_DATA_PATH}/${DIAG_NAME}`;
+  } catch (e) {
+    return '';
+  }
+}
+function diagWrite(line) {
+  const f = diagFile();
+  if (!f) return;
+  try {
+    wx.getFileSystemManager().appendFileSync(f, `${line}\n`, 'utf8');
+  } catch (e) {
+    // 落盘失败不影响页面逻辑，跳过
+  }
+}
+
 Page({
   data: {
     mode: 'pve',
@@ -36,12 +57,40 @@ Page({
     trace: '', // 临时诊断用，定位完成后删除
   },
 
-  // ===== 临时诊断：把事件时序显示在页面上（定位完成后连同 wxml/wxss 一并删除） =====
+  // ===== 临时诊断：把事件时序同时写盘 + 显示在页面上（定位完成后一并删除） =====
+  // traceFile 只落盘不 setData，用于高频事件（触摸），避免诊断本身触发重渲染干扰观察。
+  traceFile(msg) {
+    const line = `${stamp()}  ${msg}`;
+    console.log('[chess-diag]', line);
+    diagWrite(line);
+  },
+
   mark(msg) {
     const line = `${stamp()}  ${msg}`;
     console.log('[chess-diag]', line);
+    diagWrite(line);
     const merged = (this.data.trace ? `${this.data.trace}\n` : '') + line;
     this.setData({ trace: merged.split('\n').slice(-8).join('\n') });
+  },
+
+  onLoad() {
+    // 每次启动清空诊断文件，保证读到的是本次运行
+    try {
+      wx.getFileSystemManager().writeFileSync(diagFile(), '', 'utf8');
+    } catch (e) {
+      /* ignore */
+    }
+    this.traceFile('=== index onLoad：诊断开始 ===');
+    // 记录整个小程序的真实路由变化，判断 navigateTo 到底有没有真的跳过去
+    if (typeof wx.onAppRoute === 'function') {
+      wx.onAppRoute((res) => this.traceFile(`路由变化 → ${res.path}`));
+    }
+  },
+
+  // 记录每一次触摸是否被投递到逻辑层（只落盘，不 setData）
+  onAnyTouch(e) {
+    const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || {};
+    this.traceFile(`touchstart 落点=(${Math.round(t.clientX || 0)},${Math.round(t.clientY || 0)})`);
   },
 
   // 首次进入与每次回到本页都走这里。
@@ -116,7 +165,8 @@ Page({
   // 若 navigateTo 连回调都不给，遮罩会永久卡住并挡住整页，风险高于收益。
   // 这里只把调用与结果如实记录下来。
   navTo(url, label) {
-    this.mark(`调用 navigateTo（${label}）`);
+    // 调用前只落盘、不 setData：避免刚提交渲染就发起跳转，干扰观察
+    this.traceFile(`调用 navigateTo（${label}） url=${url}`);
     wx.navigateTo({
       url,
       success: () => this.mark('navigateTo 回调成功'),
@@ -129,6 +179,7 @@ Page({
   },
 
   onStart() {
+    this.traceFile('onStart 进入');
     const { mode, level, side } = this.data;
     this.navTo(`/pages/game/game?mode=${mode}&level=${level}&side=${side}`, '开始对局');
   },
