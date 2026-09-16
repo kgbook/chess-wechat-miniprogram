@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen" bindlongpress="onLongPress">
+  <view class="item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen">
     <view class="item-main">
       <view class="line1">
         <text class="result tone-{{item.tone}}">{{item.result}}</text>
@@ -13,6 +13,7 @@
         <text>{{item.time}}</text>
       </view>
     </view>
+    <view class="del" data-id="{{item.id}}" catchtap="onDelete">删除</view>
     <view class="arrow">›</view>
   </view>
 

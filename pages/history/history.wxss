@@ -69,6 +69,20 @@ page {
   line-height: 1;
 }
 
+.del {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #c1584e;
+  padding: 12rpx 18rpx;
+  border: 1rpx solid #e6cfca;
+  border-radius: 10rpx;
+  background: #fff7f6;
+}
+
+.del:active {
+  background: #fbeae8;
+}
+
 .empty {
   padding: 160rpx 0;
   text-align: center;

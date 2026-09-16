@@ -61,7 +61,7 @@ Page({
     wx.navigateTo({ url: '/pages/game/game?review=1' });
   },
 
-  onLongPress(e) {
+  onDelete(e) {
     const id = e.currentTarget.dataset.id;
     wx.showModal({
       title: '删除这盘棋谱？',
