@@ -2,6 +2,10 @@ import { THEMES } from '../../utils/chess/draw';
 import { LEVELS } from '../../utils/chess/ai';
 import * as store from '../../utils/chess/store';
 
+function levelNameOf(level) {
+  return (LEVELS.filter((l) => l.key === level)[0] || LEVELS[1]).name;
+}
+
 Page({
   data: {
     mode: 'pve',
@@ -23,67 +27,67 @@ Page({
     historyCount: 0,
   },
 
-  onLoad() {
-    this.applySettings();
-  },
-
+  // 首次进入与每次回到本页都走这里。
+  // 注意：setData 即使值没变也会触发整页重渲染，而重渲染会吞掉紧随其后的点击，
+  // 所以这里逐字段比对，只提交真正变化的字段；无变化时完全不 setData。
   onShow() {
     const s = store.getSettings();
     const saved = store.loadCurrent();
-    this.setData({
-      hasSaved: !!saved && (saved.moves || []).length > 0,
-      historyCount: store.getHistory().length,
-      level: s.level,
-      levelName: (LEVELS.filter((l) => l.key === s.level)[0] || LEVELS[1]).name,
-      mode: s.mode,
-      side: s.side,
-      theme: s.theme,
-    });
-  },
-
-  applySettings() {
-    const s = store.getSettings();
-    this.setData({
+    const next = {
       mode: s.mode,
       level: s.level,
+      levelName: levelNameOf(s.level),
       side: s.side,
       theme: s.theme,
       coords: s.coords,
       hints: s.hints,
       anim: s.anim,
-      levelName: (LEVELS.filter((l) => l.key === s.level)[0] || LEVELS[1]).name,
+      hasSaved: !!saved && (saved.moves || []).length > 0,
+      historyCount: store.getHistory().length,
+    };
+
+    const patch = {};
+    Object.keys(next).forEach((k) => {
+      if (this.data[k] !== next[k]) patch[k] = next[k];
     });
+    if (Object.keys(patch).length) this.setData(patch);
+  },
+
+  // 选中项辅助：值未变化时直接返回，避免无意义的重渲染吞掉下一次点击
+  applyPick(patch, persist) {
+    const changed = Object.keys(patch).some((k) => this.data[k] !== patch[k]);
+    if (!changed) return;
+    this.setData(patch);
+    if (persist) store.saveSettings(persist);
   },
 
   onSelectMode(e) {
     const mode = e.currentTarget.dataset.mode;
-    this.setData({ mode });
-    store.saveSettings({ mode });
+    this.applyPick({ mode }, { mode });
   },
 
   onSelectLevel(e) {
     const level = Number(e.currentTarget.dataset.level);
-    const item = LEVELS.filter((l) => l.key === level)[0] || LEVELS[1];
-    this.setData({ level: item.key, levelName: item.name });
-    store.saveSettings({ level: item.key });
+    const key = (LEVELS.filter((l) => l.key === level)[0] || LEVELS[1]).key;
+    this.applyPick({ level: key, levelName: levelNameOf(key) }, { level: key });
   },
 
   onSelectSide(e) {
     const side = e.currentTarget.dataset.side;
-    this.setData({ side });
-    store.saveSettings({ side });
+    this.applyPick({ side }, { side });
   },
 
   onSelectTheme(e) {
     const theme = Number(e.currentTarget.dataset.index);
-    this.setData({ theme });
-    store.saveSettings({ theme });
+    this.applyPick({ theme }, { theme });
   },
 
   onToggle(e) {
     const key = e.currentTarget.dataset.key;
+    const value = e.detail.value;
+    if (this.data[key] === value) return;
     const patch = {};
-    patch[key] = e.detail.value;
+    patch[key] = value;
     this.setData(patch);
     store.saveSettings(patch);
   },
